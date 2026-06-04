@@ -169,11 +169,27 @@ print(original)                   # unchanged by real_copy
 # 1) Start with:  scores = [70, 85, 90, 60, 95]
 #    Print: the highest score, the lowest, the average (1 decimal place),
 #    and a sorted list. Expected avg: 80.0
+scores = [70, 85, 90, 60, 95]
+highest = max(scores)
+lowest = min(scores)
+average = sum(scores) / len(scores)
+sorted_scores = sorted(scores)
+print(f"Highest: {highest}")
+print(f"lowest: {lowest}")
+print(f"Avg: {average:.1f}")
+print(f"Sorted: {list(sorted_scores)}")
 
 # 2) Build a dict `book` with keys: title, author, year, tags (a list of 2+ tags).
 #    Then print one sentence using an f-string, e.g.:
 #    "Clean Code by Robert Martin (2008) — tags: oop, craftsmanship"
 #    (Hint: use ', '.join(book['tags']) for the tags part.)
+book = {
+    "title": "Clean Code",
+    "author": "Robert Martin",
+    "year": 2006,
+    "tags": ["oop", "craftsmanship"]
+}
+print(f"{book['title']} by {book['author']} ({book['year']}) - tags: {','.join(book['tags'])}")
 
 # 3) Given this list of order dicts, print the name and total of each order,
 #    then print the GRAND TOTAL of all orders.
@@ -182,6 +198,17 @@ print(original)                   # unchanged by real_copy
 #     {"customer": "Omar",    "total": 125},
 #     {"customer": "Rizwaan", "total": 600},
 # ]
+orders = [
+    {"customer": "Sara", "total": 250},
+    {"customer": "Omar", "total": 125},
+    {"customer": "Rizwaan", "total": 600}
+]
+grand_total = 0
+for order in orders:
+    print(f"Name: {order['customer']} Total: {order['total']}")
+    grand_total += order['total']
+
+print(f"Grand Total: {grand_total}")
 
 # 4) Given:  raw_tags = ["api", "Api", "API", "flask", "flask", "fastapi"]
 #    These have case-duplicates. Produce a list of UNIQUE, lowercased tags.
