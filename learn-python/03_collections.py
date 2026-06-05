@@ -215,6 +215,10 @@ print(f"Grand Total: {grand_total}")
 #    (Hint: lowercase each first, then use set(); think about how.)
 #    Expected (order may vary): ['api', 'flask', 'fastapi']
 
+raw_tags = ["api", "Api", "API", "flask", "flask", "fastapi"]
+clean_tags = list(set(tag.lower() for tag in raw_tags))
+print(clean_tags)
+
 # 5) Predict, then check:
 #    d = {"a": 1, "b": 2}
 #    print(d.get("a"), d.get("z"), d.get("z", 0), "a" in d, list(d.keys()))

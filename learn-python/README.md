@@ -13,8 +13,8 @@ You do NOT need to relearn those ideas — only how Python expresses them.
 - [x] **00** — Setup, running Python, the REPL
 - [x] **01** — Variables, types, operators        ← `01_variables.py`
 - [x] **02** — Strings & f-strings                 ← `02_strings.py`
-- [ ] **03** — Collections: list, tuple, dict, set ← `03_collections.py`  ← YOU ARE HERE
-- [ ] **04** — Control flow + comprehensions       ← `04_control_flow.py`
+- [x] **03** — Collections: list, tuple, dict, set ← `03_collections.py`
+- [ ] **04** — Control flow + comprehensions       ← `04_control_flow.py`  ← YOU ARE HERE
 - [ ] **05** — Functions (args, kwargs, type hints)
 - [ ] **06** — Modules, imports, pip, virtualenvs
 - [ ] **07** — Classes & OOP (+ dataclasses)
