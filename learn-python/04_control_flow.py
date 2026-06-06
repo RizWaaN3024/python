@@ -135,6 +135,8 @@ print(squares)                 # [1, 4, 9, 16, 25]
 evens = [n for n in range(10) if n % 2 == 0]
 print(evens)                   # [0, 2, 4, 6, 8]
 #   [ EXPRESSION  for ITEM in ITERABLE  if CONDITION ]
+odds = [n for n in range(10) if n % 2 != 0]
+print(odds)                    # [1, 3, 5, 7, 9]
 
 # Transform strings:
 words = ["api", "flask", "fastapi"]
@@ -142,6 +144,8 @@ upper = [w.upper() for w in words]
 print(upper)                   # ['API', 'FLASK', 'FASTAPI']
 lengths = [len(w) for w in words]
 print(lengths)                 # [3, 5, 7]
+lower = [w.lower() for w in words]
+print(lower)
 
 # Pull one field out of a list of dicts (you do this CONSTANTLY in APIs):
 users = [
@@ -155,11 +159,15 @@ print(all_names)               # ['Sara', 'Omar', 'Rizwaan']
 # Filter + extract together: names of only the ACTIVE users:
 active_names = [u["name"] for u in users if u["active"]]
 print(active_names)            # ['Sara', 'Rizwaan']
+inactive_users = [u["name"] for u in users if not u["active"]]
+print(inactive_users)          # ['Omar']
 
 # ----- DICT comprehension: build a dict in one line ------------------------
 # { KEY: VALUE  for ITEM in ITERABLE }
 name_by_id = {u["id"]: u["name"] for u in users}
 print(name_by_id)              # {1: 'Sara', 2: 'Omar', 3: 'Rizwaan'}  (a lookup table!)
+name_with_status = {u["name"]: u["active"] for u in users}
+print(name_with_status)        # {'Sara': True, 'Omar': False, 'Rizwaan': True}
 
 squared_map = {n: n * n for n in range(1, 5)}
 print(squared_map)             # {1: 1, 2: 4, 3: 9, 4: 16}
@@ -185,15 +193,33 @@ print(all_active)              # False
 # 1) Given:  temps = [12, 45, 33, 8, 50, 21]
 #    Use a list comprehension to make a list of only the temps >= 30.
 #    Expected: [45, 33, 50]
+temps = [12, 45, 33, 8, 50, 21]
+filtered_temps = [temp for temp in temps if temp >= 30]
+print(f"Filtered Temps: {filtered_temps}")
 
 # 2) Given:  prices = [100, 250, 80, 999, 40]
 #    Use a comprehension to apply a 10% discount to EACH price (multiply by 0.9).
 #    Expected: [90.0, 225.0, 72.0, 899.1, 36.0]
+prices = [100, 250, 80, 999, 40]
+discounted_prices = [price * 0.9 for price in prices]
+print(f"Discounted Prices: {discounted_prices}")
 
 # 3) Write a function grade(score) that returns "A"/"B"/"C"/"F" using if/elif,
 #    then print the grade for each score in [95, 83, 71, 40] using a for loop.
 # def grade(score):
 #     ...
+def grade(score):
+    if score >= 90:
+        return "A"
+    elif score >= 80:
+        return "B"
+    elif score >= 70:
+        return "C"
+    else:
+        return "F"
+scores = [95, 83, 71, 40]
+grades = [grade(score) for score in scores]
+print(f"Grades: {grades}")
 
 # 4) Given the products list below:
 #    a) print the name of every product that is in stock
@@ -205,6 +231,16 @@ print(all_active)              # False
 # ]
 #    Expected (a): ['Keyboard', 'Monitor']
 #    Expected (b): {'Keyboard': 40, 'Monitor': 300}
+products = [
+    {"name": "Keyboard", "price": 40, "in_stock": True},
+    {"name": "Mouse",    "price": 25, "in_stock": False},
+    {"name": "Monitor",  "price": 300, "in_stock": True},
+]
+products_in_stock = [product["name"] for product in products if product["in_stock"]]
+print(f"Products in stock: {products_in_stock}")
+
+products_in_stock_with_name = {product["name"]: product["price"] for product in products if product["in_stock"]}
+print(f"Products in stock with name: {products_in_stock_with_name}")
 
 # 5) Predict, then check:
 #    nums = [1, 2, 3, 4, 5, 6]
